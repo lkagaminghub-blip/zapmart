@@ -1,0 +1,112 @@
+type UserProfile = 
+ record {
+   addresses: vec Address;
+   createdAt: Timestamp;
+   email: text;
+   name: text;
+   phone: text;
+   userId: UserId;
+ };
+type UserId = text;
+type Timestamp = int;
+type ProductId = text;
+type Product = 
+ record {
+   brand: text;
+   category: Category;
+   description: text;
+   discountPercent: nat;
+   id: ProductId;
+   imageUrl: text;
+   inStock: bool;
+   name: text;
+   originalPrice: float64;
+   price: float64;
+   unit: text;
+ };
+type PaymentMethod = 
+ variant {
+   COD;
+   Card;
+   UPI;
+ };
+type OrderStatus = 
+ variant {
+   Cancelled;
+   Confirmed;
+   Delivered;
+   OnTheWay;
+   Preparing;
+ };
+type OrderItem = 
+ record {
+   imageUrl: text;
+   price: float64;
+   productId: ProductId;
+   productName: text;
+   quantity: nat;
+ };
+type OrderId = text;
+type Order = 
+ record {
+   deliveryAddress: Address;
+   deliveryFee: float64;
+   estimatedDeliveryMins: nat;
+   id: OrderId;
+   items: vec OrderItem;
+   paymentMethod: PaymentMethod;
+   placedAt: Timestamp;
+   status: OrderStatus;
+   tax: float64;
+   totalAmount: float64;
+   userId: UserId;
+ };
+type Category = 
+ variant {
+   Beverages;
+   Dairy;
+   FruitsVeggies;
+   Other;
+   PersonalCare;
+   Snacks;
+ };
+type CartItem = 
+ record {
+   productId: ProductId;
+   quantity: nat;
+ };
+type Cart = 
+ record {
+   items: vec CartItem;
+   updatedAt: Timestamp;
+   userId: UserId;
+ };
+type AddressId = text;
+type Address = 
+ record {
+   city: text;
+   id: AddressId;
+   isDefault: bool;
+   landmark: text;
+   pincode: text;
+   street: text;
+ };
+service : {
+  addAddress: (address: Address) -> (UserProfile);
+  clearCart: () -> ();
+  deleteAddress: (addressId: AddressId) -> (UserProfile);
+  getCart: () -> (Cart);
+  getOrderById: (orderId: OrderId) -> (opt Order);
+  getOrders: () -> (vec Order);
+  getProductById: (id: ProductId) -> (opt Product) query;
+  getProducts: () -> (vec Product) query;
+  getProductsByCategory: (category: Category) -> (vec Product) query;
+  getUserProfile: () -> (opt UserProfile);
+  placeOrder: (items: vec OrderItem, totalAmount: float64, deliveryFee:
+   float64, tax: float64, paymentMethod: PaymentMethod, deliveryAddress:
+   Address) -> (Order);
+  searchProducts: (term: text) -> (vec Product) query;
+  updateAddress: (address: Address) -> (UserProfile);
+  updateCart: (items: vec CartItem) -> ();
+  updateUserProfile: (name: text, email: text, phone: text) -> (UserProfile);
+}

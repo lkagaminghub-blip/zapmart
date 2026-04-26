@@ -1,0 +1,113 @@
+// Version: 1.0.0
+type AddressId__345838458 = Text;
+type Address__114457332 =
+  {
+    city : Text;
+    id : AddressId__345838458;
+    isDefault : Bool;
+    landmark : Text;
+    pincode : Text;
+    street : Text
+  };
+type CartItem__1044444615 =
+  {productId : ProductId__160010635; quantity : Nat};
+type Cart__949090555 =
+  {
+    items : [CartItem__1044444615];
+    updatedAt : Timestamp__301639476;
+    userId : UserId__158757552
+  };
+type Category__951250105 =
+  {#Beverages; #Dairy; #FruitsVeggies; #Other; #PersonalCare; #Snacks};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type OrderId__197865225 = Text;
+type OrderItem__970180480 =
+  {
+    imageUrl : Text;
+    price : Float;
+    productId : ProductId__160010635;
+    productName : Text;
+    quantity : Nat
+  };
+type OrderStatus__591380551 =
+  {#Cancelled; #Confirmed; #Delivered; #OnTheWay; #Preparing};
+type Order__720360493 =
+  {
+    deliveryAddress : Address__114457332;
+    deliveryFee : Float;
+    estimatedDeliveryMins : Nat;
+    id : OrderId__197865225;
+    items : [OrderItem__970180480];
+    paymentMethod : PaymentMethod__731196174;
+    placedAt : Timestamp__301639476;
+    status : OrderStatus__591380551;
+    tax : Float;
+    totalAmount : Float;
+    userId : UserId__158757552
+  };
+type PaymentMethod__731196174 = {#COD; #Card; #UPI};
+type ProductId__160010635 = Text;
+type Product__247116600 =
+  {
+    brand : Text;
+    category : Category__951250105;
+    description : Text;
+    discountPercent : Nat;
+    id : ProductId__160010635;
+    imageUrl : Text;
+    inStock : Bool;
+    name : Text;
+    originalPrice : Float;
+    price : Float;
+    unit : Text
+  };
+type Timestamp__301639476 = Int;
+type UserId__158757552 = Text;
+type UserProfile__1009003526 =
+  {
+    addresses : [Address__114457332];
+    createdAt : Timestamp__301639476;
+    email : Text;
+    name : Text;
+    phone : Text;
+    userId : UserId__158757552
+  };
+actor {
+  stable carts :
+    {
+      var root : Node__46230540<UserId__158757552, Cart__949090555>;
+      var size : Nat__490723111
+    };
+  stable orders :
+    {
+      var root :
+        Node__46230540<UserId__158757552, List__415060402<Order__720360493>>;
+      var size : Nat__490723111
+    };
+  stable products :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Product__247116600]];
+      var elementIndex : Nat__490723111
+    };
+  stable users :
+    {
+      var root : Node__46230540<UserId__158757552, UserProfile__1009003526>;
+      var size : Nat__490723111
+    }
+};

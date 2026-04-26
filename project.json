@@ -1,0 +1,23 @@
+{
+  "overview": "A fast quick-commerce grocery delivery app inspired by Zepto — browse 6 product categories, search with smart suggestions, manage your cart, checkout with geolocation-based address, and track orders through delivery with mock payment options.",
+  "features": [
+    "Home screen with category tiles and featured products",
+    "Smart search with live suggestions and category filters",
+    "Product detail page with image, discount badge, and quantity selector",
+    "Shopping cart with item management and order summary",
+    "Checkout with browser geolocation address and mock payment (UPI, card, COD)",
+    "Order tracking with visual progress bar",
+    "Order history with reorder functionality",
+    "User profile with saved addresses"
+  ],
+  "category": "ecommerce",
+  "tags": [
+    "grocery",
+    "quick-commerce",
+    "delivery",
+    "ecommerce",
+    "zepto",
+    "shopping"
+  ],
+  "last_updated": "2026-04-26T04:57:51.408Z"
+}
